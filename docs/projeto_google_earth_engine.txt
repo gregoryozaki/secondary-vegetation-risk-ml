@@ -1,0 +1,44 @@
+https://code.earthengine.google.com/register?project=SEU-PROJECT-ID)
+
+Tipo da organização
+Qual das opções a seguir melhor descreve você ou sua organização?
+Instituição acadêmica pública ou particular (incluindo professores, funcionários e estudantes)
+
+Qualificação não comercial
+Qual é o nome da sua instituição acadêmica?
+Universidade Federal do Amazonas
+
+Você vai receber algum pagamento (incluindo taxa por serviço) de entidades comerciais, operacionais ou organizações governamentais por aplicativos ou dados criados com o uso do Earth Engine? Observação: exceto bolsas de pesquisa.
+Não
+
+Como você descreveria seu uso do Earth Engine?
+Pesquisa científica
+
+Qual é sua pergunta de pesquisa?
+É possível prever quais áreas de vegetação secundária serão suprimidas nos próximos três anos usando dados geoespaciais e aprendizado de máquina?
+
+Qual é o escopo geográfico do seu estudo?
+Regional
+
+Especifique a região
+Amazonas
+
+Você já publicou trabalhos que usaram o Earth Engine sobre esse mesmo assunto?
+Não
+
+Seu plano
+Nível de cota selecionado
+Comunidade
+
+Sua tarefa
+Seu trabalho com o Earth Engine se enquadra em alguma dessas categorias?
+Proteção e conservação
+
+Você vai usar o Earth Engine para alguma das seguintes atividades?
+Inteligência artificial e machine learning (IA/ML), Gerenciamento e conservação de ecossistemas terrestres e costeiros, Pesquisa e desenvolvimento científicos
+
+
+
+
+
+acessar: https://code.earthengine.google.com/
