@@ -1,0 +1,49 @@
+{
+  "registros": 47888,
+  "colunas_processadas": 42,
+  "atributos_modelo": 30,
+  "distancias_antropicas_corrigidas": 106,
+  "limite_distancia_antropica_m": 15360.0,
+  "fragmentos_no_limite_92_16_ha": 14532,
+  "valores_ausentes": 0,
+  "duplicados_completos": 0,
+  "ids_duplicados": 0,
+  "anos_base": [
+    2018,
+    2019,
+    2020,
+    2021
+  ],
+  "classes": {
+    "0": 23974,
+    "1": 23914
+  },
+  "conjuntos": {
+    "treino": 31891,
+    "teste": 7999,
+    "validacao": 7998
+  },
+  "municipios": [
+    "Coari",
+    "Itacoatiara",
+    "Manacapuru",
+    "Parintins",
+    "Santarem",
+    "Tefe"
+  ],
+  "blocos_espaciais": 523,
+  "blocos_espaco_temporais": 1822,
+  "blocos_compartilhados_entre_conjuntos": 0,
+  "principais_atributos_por_diferenca_padronizada": [
+    "floresta_entorno_pct",
+    "idade_vegetacao",
+    "pastagem_entorno_pct",
+    "b12_swir2",
+    "b11_swir1",
+    "nbr",
+    "ndmi",
+    "ndvi",
+    "area_queimada_entorno_pct",
+    "b4_vermelho"
+  ]
+}
