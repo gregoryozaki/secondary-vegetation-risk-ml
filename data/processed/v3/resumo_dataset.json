@@ -1,0 +1,33 @@
+{
+  "linhas": 92787,
+  "colunas": 53,
+  "atributos_preditivos": 40,
+  "anos": [
+    2018,
+    2019,
+    2020,
+    2021
+  ],
+  "municipios": 42,
+  "municipios_por_conjunto": {
+    "teste": 7,
+    "treino": 28,
+    "validacao": 7
+  },
+  "linhas_por_conjunto": {
+    "teste": 15890,
+    "treino": 60956,
+    "validacao": 15941
+  },
+  "classes": {
+    "0": 48082,
+    "1": 44705
+  },
+  "ids_duplicados": 0,
+  "valores_ausentes": 408,
+  "arquivos_processados": 28,
+  "maior_percentual_ausente": {
+    "atributo": "delta_ndvi_1ano",
+    "percentual": 0.0484981732354748
+  }
+}

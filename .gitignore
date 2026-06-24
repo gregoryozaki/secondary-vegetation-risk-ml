@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Sistema
+.DS_Store
+Thumbs.db
+
+# Arquivos compactados
+*.zip
+
+# Exportações brutas do Earth Engine
+data/raw/v3/dataset/**/*.csv
+
+# Datasets consolidados
+data/processed/v3/*.csv
+data/processed/v3/*.csv.gz
+
+# Modelos treinados
+outputs/v3/models/*
+!outputs/v3/models/.gitkeep
