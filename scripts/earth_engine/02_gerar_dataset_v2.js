@@ -21,8 +21,8 @@
 // 1. CONFIGURAÇÕES QUE VOCÊ DEVE ALTERAR
 // ------------------------------------------------------
 
-var ESTADO_PROCESSAR = "Acre";
-var ANO_PROCESSAR = 2018;
+var ESTADO_PROCESSAR = "Roraima";
+var ANOS_PROCESSAR = [2018, 2019, 2020, 2021];
 
 // Cada município foi previamente validado para possuir
 // pelo menos 750 exemplos das duas classes nos 4 anos.
@@ -44,142 +44,81 @@ var PASTA_DRIVE = "TP2_IA_Dataset_V2";
 // ------------------------------------------------------
 
 var CONFIGURACAO_MUNICIPIOS = {
-  "Acre": {
+  Acre: {
     treino: [
       "Brasileia",
       "Manoel Urbano",
       "Porto Acre",
       "Porto Walter",
-      "Xapuri"
+      "Xapuri",
     ],
-    validacao: [
-      "Senador Guiomard"
-    ],
-    teste: [
-      "Mancio Lima"
-    ]
+    validacao: ["Senador Guiomard"],
+    teste: ["Mancio Lima"],
   },
 
-  "Amapa": {
-    treino: [
-      "Ferreira Gomes",
-      "Porto Grande"
-    ],
-    validacao: [
-      "Macapa"
-    ],
-    teste: [
-      "Pedra Branca Do Amapari"
-    ]
+  Amapa: {
+    treino: ["Ferreira Gomes", "Porto Grande"],
+    validacao: ["Macapa"],
+    teste: ["Pedra Branca Do Amapari"],
   },
 
-  "Amazonas": {
-    treino: [
-      "Borba",
-      "Careiro",
-      "Labrea",
-      "Novo Aripuana",
-      "Tefe"
-    ],
-    validacao: [
-      "Silves"
-    ],
-    teste: [
-      "Ipixuna"
-    ]
+  Amazonas: {
+    treino: ["Borba", "Careiro", "Labrea", "Novo Aripuana", "Tefe"],
+    validacao: ["Silves"],
+    teste: ["Ipixuna"],
   },
 
   "Mato Grosso": {
-    treino: [
-      "Carlinda",
-      "Cotriguacu",
-      "Querencia",
-      "Santo Afonso",
-      "Tapurah"
-    ],
-    validacao: [
-      "Mirassol D'oeste"
-    ],
-    teste: [
-      "Confresa"
-    ]
+    treino: ["Carlinda", "Cotriguacu", "Querencia", "Santo Afonso", "Tapurah"],
+    validacao: ["Mirassol D'oeste"],
+    teste: ["Confresa"],
   },
 
-  "Para": {
-    treino: [
-      "Inhangapi",
-      "Jacunda",
-      "Obidos",
-      "Rio Maria",
-      "Uruara"
-    ],
-    validacao: [
-      "Cachoeira Do Piria"
-    ],
-    teste: [
-      "Itaituba"
-    ]
+  Para: {
+    treino: ["Inhangapi", "Jacunda", "Obidos", "Rio Maria", "Uruara"],
+    validacao: ["Cachoeira Do Piria"],
+    teste: ["Itaituba"],
   },
 
-  "Rondonia": {
+  Rondonia: {
     treino: [
       "Alta Floresta D'oeste",
       "Campo Novo De Rondonia",
       "Costa Marques",
       "Jaru",
-      "Ministro Andreazza"
+      "Ministro Andreazza",
     ],
-    validacao: [
-      "Chupinguaia"
-    ],
-    teste: [
-      "Candeias Do Jamari"
-    ]
+    validacao: ["Chupinguaia"],
+    teste: ["Candeias Do Jamari"],
   },
 
-  "Roraima": {
-    treino: [
-      "Bonfim",
-      "Caracarai",
-      "Iracema",
-      "Normandia",
-      "Rorainopolis"
-    ],
-    validacao: [
-      "Caroebe"
-    ],
-    teste: [
-      "Alto Alegre"
-    ]
-  }
+  Roraima: {
+    treino: ["Bonfim", "Caracarai", "Iracema", "Normandia", "Rorainopolis"],
+    validacao: ["Caroebe"],
+    teste: ["Alto Alegre"],
+  },
 };
 
-var configuracaoEstado =
-  CONFIGURACAO_MUNICIPIOS[ESTADO_PROCESSAR];
+var configuracaoEstado = CONFIGURACAO_MUNICIPIOS[ESTADO_PROCESSAR];
 
 if (!configuracaoEstado) {
   throw new Error(
     "Estado inválido. Use: Acre, Amapa, Amazonas, " +
-    "Mato Grosso, Para, Rondonia ou Roraima."
+      "Mato Grosso, Para, Rondonia ou Roraima.",
   );
 }
 
-if (
-  ANO_PROCESSAR < 2018 ||
-  ANO_PROCESSAR > 2021
-) {
-  throw new Error(
-    "O ano-base deve estar entre 2018 e 2021."
-  );
-}
+ANOS_PROCESSAR.forEach(function (anoBase) {
+  if (anoBase < 2018 || anoBase > 2021) {
+    throw new Error("Todos os anos-base devem estar entre 2018 e 2021.");
+  }
+});
 
 var nomesTreino = configuracaoEstado.treino;
 var nomesValidacao = configuracaoEstado.validacao;
 var nomesTeste = configuracaoEstado.teste;
 
-var nomesSelecionados = nomesTreino
-  .concat(nomesValidacao)
-  .concat(nomesTeste);
+var nomesSelecionados = nomesTreino.concat(nomesValidacao).concat(nomesTeste);
 
 var listaTreino = ee.List(nomesTreino);
 var listaValidacao = ee.List(nomesValidacao);
@@ -268,7 +207,7 @@ var BANDAS_ATRIBUTOS = [
   "distancia_borda_vegetacao_m",
   "tamanho_fragmento_ha_aprox",
   "densidade_borda_300m_pct",
-  "densidade_borda_1000m_pct"
+  "densidade_borda_1000m_pct",
 ];
 
 var COLUNAS_EXPORTAR = [
@@ -363,62 +302,51 @@ var COLUNAS_EXPORTAR = [
   "distancia_borda_vegetacao_m",
   "tamanho_fragmento_ha_aprox",
   "densidade_borda_300m_pct",
-  "densidade_borda_1000m_pct"
+  "densidade_borda_1000m_pct",
 ];
 
 // ------------------------------------------------------
 // 4. ASSETS
 // ------------------------------------------------------
 
-var ASSET_BIOMAS =
-  "projects/tp2-vegetacao-secundaria/assets/biomas_250mil";
+var ASSET_BIOMAS = "projects/tp2-vegetacao-secundaria/assets/biomas_250mil";
 
 var produtoVegetacaoSecundaria = ee.Image(
   "projects/mapbiomas-public/assets/brazil/lulc/collection10_1/" +
-  "mapbiomas_brazil_collection10_1_deforestation_secondary_vegetation_v3"
+    "mapbiomas_brazil_collection10_1_deforestation_secondary_vegetation_v3",
 );
 
 var coberturaMapBiomas = ee.Image(
   "projects/mapbiomas-public/assets/brazil/lulc/collection10_1/" +
-  "mapbiomas_brazil_collection10_1_coverage_v1"
+    "mapbiomas_brazil_collection10_1_coverage_v1",
 );
 
 var fogoAnual = ee.Image(
   "projects/mapbiomas-public/assets/brazil/fire/collection5/" +
-  "mapbiomas_fire_collection5_annual_burned_v1"
+    "mapbiomas_fire_collection5_annual_burned_v1",
 );
 
 var frequenciaFogo = ee.Image(
   "projects/mapbiomas-public/assets/brazil/fire/collection5/" +
-  "mapbiomas_fire_collection5_fire_frequency_v1"
+    "mapbiomas_fire_collection5_fire_frequency_v1",
 );
 
 var anoUltimoFogo = ee.Image(
   "projects/mapbiomas-public/assets/brazil/fire/collection5/" +
-  "mapbiomas_fire_collection5_year_last_fire_v1"
+    "mapbiomas_fire_collection5_year_last_fire_v1",
 );
 
 // ------------------------------------------------------
 // 5. BIOMA E MUNICÍPIOS
 // ------------------------------------------------------
 
-var biomas = ee.FeatureCollection(
-  ASSET_BIOMAS
-);
+var biomas = ee.FeatureCollection(ASSET_BIOMAS);
 
-var biomaAmazonia = biomas.filter(
-  ee.Filter.eq(
-    "Bioma",
-    "Amazônia"
-  )
-);
+var biomaAmazonia = biomas.filter(ee.Filter.eq("Bioma", "Amazônia"));
 
-var geometriaBiomaAmazonia =
-  biomaAmazonia.geometry();
+var geometriaBiomaAmazonia = biomaAmazonia.geometry();
 
-var municipiosGaul = ee.FeatureCollection(
-  "FAO/GAUL/2015/level2"
-);
+var municipiosGaul = ee.FeatureCollection("FAO/GAUL/2015/level2");
 
 function definirConjunto(nomeMunicipio) {
   return ee.String(
@@ -428,93 +356,58 @@ function definirConjunto(nomeMunicipio) {
       ee.Algorithms.If(
         listaValidacao.contains(nomeMunicipio),
         "validacao",
-        "teste"
-      )
-    )
+        "teste",
+      ),
+    ),
   );
 }
 
 var municipiosSelecionados = municipiosGaul
-  .filter(
-    ee.Filter.eq(
-      "ADM0_NAME",
-      "Brazil"
-    )
-  )
-  .filter(
-    ee.Filter.eq(
-      "ADM1_NAME",
-      ESTADO_PROCESSAR
-    )
-  )
-  .filter(
-    ee.Filter.inList(
-      "ADM2_NAME",
-      nomesSelecionados
-    )
-  )
+  .filter(ee.Filter.eq("ADM0_NAME", "Brazil"))
+  .filter(ee.Filter.eq("ADM1_NAME", ESTADO_PROCESSAR))
+  .filter(ee.Filter.inList("ADM2_NAME", nomesSelecionados))
   .map(function (municipio) {
-    var nomeMunicipio = ee.String(
-      municipio.get("ADM2_NAME")
-    );
+    var nomeMunicipio = ee.String(municipio.get("ADM2_NAME"));
 
     return municipio.set({
       municipio: nomeMunicipio,
       estado: ESTADO_PROCESSAR,
-      conjunto: definirConjunto(
-        nomeMunicipio
-      )
+      conjunto: definirConjunto(nomeMunicipio),
     });
   });
 
 var quantidadeEsperada = nomesSelecionados.length;
 
 print("Estado:", ESTADO_PROCESSAR);
-print("Ano-base:", ANO_PROCESSAR);
+print("Anos-base:", ANOS_PROCESSAR);
 
 print(
   "Municípios encontrados:",
-  municipiosSelecionados.aggregate_array(
-    "municipio"
-  ).sort()
+  municipiosSelecionados.aggregate_array("municipio").sort(),
 );
 
-print(
-  "Quantidade encontrada:",
-  municipiosSelecionados.size()
-);
+print("Quantidade encontrada:", municipiosSelecionados.size());
 
-print(
-  "Quantidade esperada:",
-  quantidadeEsperada
-);
+print("Quantidade esperada:", quantidadeEsperada);
 
 var areaEstudo = municipiosSelecionados
   .geometry()
-  .intersection(
-    geometriaBiomaAmazonia,
-    ee.ErrorMargin(
-      TOLERANCIA_GEOMETRIA_M
-    )
-  );
+  .intersection(geometriaBiomaAmazonia, ee.ErrorMargin(TOLERANCIA_GEOMETRIA_M));
 
 // ------------------------------------------------------
 // 6. RELEVO
 // ------------------------------------------------------
 
-var altitude = ee.Image(
-  "USGS/SRTMGL1_003"
-)
+var altitude = ee
+  .Image("USGS/SRTMGL1_003")
   .select("elevation")
   .rename("altitude_m");
 
-var declividade = ee.Terrain
-  .slope(altitude)
-  .rename("declividade_graus");
+var declividade = ee.Terrain.slope(altitude).rename("declividade_graus");
 
-var orientacaoVertente = ee.Terrain
-  .aspect(altitude)
-  .rename("orientacao_vertente_graus");
+var orientacaoVertente = ee.Terrain.aspect(altitude).rename(
+  "orientacao_vertente_graus",
+);
 
 var atributosRelevo = altitude
   .addBands(declividade)
@@ -539,103 +432,48 @@ function mascararNuvensSentinel(imagem) {
 
   return imagem
     .updateMask(mascara)
-    .select([
-      "B2",
-      "B3",
-      "B4",
-      "B8",
-      "B11",
-      "B12"
-    ])
+    .select(["B2", "B3", "B4", "B8", "B11", "B12"])
     .divide(10000)
-    .copyProperties(
-      imagem,
-      ["system:time_start"]
-    );
+    .copyProperties(imagem, ["system:time_start"]);
 }
 
 function adicionarIndicesSentinel(imagem) {
-  var ndvi = imagem
-    .normalizedDifference([
-      "B8",
-      "B4"
-    ])
-    .rename("ndvi_imagem");
+  var ndvi = imagem.normalizedDifference(["B8", "B4"]).rename("ndvi_imagem");
 
-  var nbr = imagem
-    .normalizedDifference([
-      "B8",
-      "B12"
-    ])
-    .rename("nbr_imagem");
+  var nbr = imagem.normalizedDifference(["B8", "B12"]).rename("nbr_imagem");
 
-  var ndmi = imagem
-    .normalizedDifference([
-      "B8",
-      "B11"
-    ])
-    .rename("ndmi_imagem");
+  var ndmi = imagem.normalizedDifference(["B8", "B11"]).rename("ndmi_imagem");
 
-  var evi = imagem.expression(
-    "2.5 * ((nir - red) / " +
-    "(nir + 6 * red - 7.5 * blue + 1))",
-    {
+  var evi = imagem
+    .expression("2.5 * ((nir - red) / " + "(nir + 6 * red - 7.5 * blue + 1))", {
       nir: imagem.select("B8"),
       red: imagem.select("B4"),
-      blue: imagem.select("B2")
-    }
-  )
+      blue: imagem.select("B2"),
+    })
     .rename("evi_imagem");
 
-  return imagem.addBands([
-    ndvi,
-    nbr,
-    ndmi,
-    evi
-  ]);
+  return imagem.addBands([ndvi, nbr, ndmi, evi]);
 }
 
 function criarColecaoSentinel(ano) {
-  var inicio = ee.Date.fromYMD(
-    ano,
-    1,
-    1
-  );
+  var inicio = ee.Date.fromYMD(ano, 1, 1);
 
-  var fim = inicio.advance(
-    1,
-    "year"
-  );
+  var fim = inicio.advance(1, "year");
 
-  return ee.ImageCollection(
-    "COPERNICUS/S2_SR_HARMONIZED"
-  )
+  return ee
+    .ImageCollection("COPERNICUS/S2_SR_HARMONIZED")
     .filterBounds(areaEstudo)
     .filterDate(inicio, fim)
-    .filter(
-      ee.Filter.lt(
-        "CLOUDY_PIXEL_PERCENTAGE",
-        80
-      )
-    )
+    .filter(ee.Filter.lt("CLOUDY_PIXEL_PERCENTAGE", 80))
     .map(mascararNuvensSentinel)
     .map(adicionarIndicesSentinel);
 }
 
 function criarCompostoSentinelBase(ano) {
-  var colecao = criarColecaoSentinel(
-    ano
-  );
+  var colecao = criarColecaoSentinel(ano);
 
   var bandasMedianas = colecao
-    .select([
-      "B2",
-      "B3",
-      "B4",
-      "B8",
-      "B11",
-      "B12"
-    ])
+    .select(["B2", "B3", "B4", "B8", "B11", "B12"])
     .median()
     .rename([
       "b2_azul",
@@ -643,120 +481,67 @@ function criarCompostoSentinelBase(ano) {
       "b4_vermelho",
       "b8_nir",
       "b11_swir1",
-      "b12_swir2"
+      "b12_swir2",
     ]);
 
   var indicesMedianos = colecao
-    .select([
-      "ndvi_imagem",
-      "nbr_imagem",
-      "ndmi_imagem",
-      "evi_imagem"
-    ])
+    .select(["ndvi_imagem", "nbr_imagem", "ndmi_imagem", "evi_imagem"])
     .median()
-    .rename([
-      "ndvi",
-      "nbr",
-      "ndmi",
-      "evi"
-    ]);
+    .rename(["ndvi", "nbr", "ndmi", "evi"]);
 
   var percentisNdvi = colecao
     .select("ndvi_imagem")
-    .reduce(
-      ee.Reducer.percentile([
-        10,
-        90
-      ])
-    );
+    .reduce(ee.Reducer.percentile([10, 90]));
 
-  var ndviP10 = percentisNdvi
-    .select("ndvi_imagem_p10")
-    .rename("ndvi_p10");
+  var ndviP10 = percentisNdvi.select("ndvi_imagem_p10").rename("ndvi_p10");
 
-  var ndviP90 = percentisNdvi
-    .select("ndvi_imagem_p90")
-    .rename("ndvi_p90");
+  var ndviP90 = percentisNdvi.select("ndvi_imagem_p90").rename("ndvi_p90");
 
   var amplitudeNdvi = ndviP90
     .subtract(ndviP10)
-    .rename(
-      "amplitude_ndvi_p90_p10"
-    );
+    .rename("amplitude_ndvi_p90_p10");
 
   var desvioNdvi = colecao
     .select("ndvi_imagem")
-    .reduce(
-      ee.Reducer.stdDev()
-    )
+    .reduce(ee.Reducer.stdDev())
     .rename("desvio_ndvi");
 
   var percentisNbr = colecao
     .select("nbr_imagem")
-    .reduce(
-      ee.Reducer.percentile([
-        10,
-        90
-      ])
-    );
+    .reduce(ee.Reducer.percentile([10, 90]));
 
-  var nbrP10 = percentisNbr
-    .select("nbr_imagem_p10")
-    .rename("nbr_p10");
+  var nbrP10 = percentisNbr.select("nbr_imagem_p10").rename("nbr_p10");
 
-  var nbrP90 = percentisNbr
-    .select("nbr_imagem_p90")
-    .rename("nbr_p90");
+  var nbrP90 = percentisNbr.select("nbr_imagem_p90").rename("nbr_p90");
 
-  var amplitudeNbr = nbrP90
-    .subtract(nbrP10)
-    .rename(
-      "amplitude_nbr_p90_p10"
-    );
+  var amplitudeNbr = nbrP90.subtract(nbrP10).rename("amplitude_nbr_p90_p10");
 
   var desvioNbr = colecao
     .select("nbr_imagem")
-    .reduce(
-      ee.Reducer.stdDev()
-    )
+    .reduce(ee.Reducer.stdDev())
     .rename("desvio_nbr");
 
   var percentisNdmi = colecao
     .select("ndmi_imagem")
-    .reduce(
-      ee.Reducer.percentile([
-        10,
-        90
-      ])
-    );
+    .reduce(ee.Reducer.percentile([10, 90]));
 
-  var ndmiP10 = percentisNdmi
-    .select("ndmi_imagem_p10")
-    .rename("ndmi_p10");
+  var ndmiP10 = percentisNdmi.select("ndmi_imagem_p10").rename("ndmi_p10");
 
-  var ndmiP90 = percentisNdmi
-    .select("ndmi_imagem_p90")
-    .rename("ndmi_p90");
+  var ndmiP90 = percentisNdmi.select("ndmi_imagem_p90").rename("ndmi_p90");
 
   var amplitudeNdmi = ndmiP90
     .subtract(ndmiP10)
-    .rename(
-      "amplitude_ndmi_p90_p10"
-    );
+    .rename("amplitude_ndmi_p90_p10");
 
   var desvioNdmi = colecao
     .select("ndmi_imagem")
-    .reduce(
-      ee.Reducer.stdDev()
-    )
+    .reduce(ee.Reducer.stdDev())
     .rename("desvio_ndmi");
 
   var observacoes = colecao
     .select("B4")
     .count()
-    .rename(
-      "observacoes_sentinel_ano_base"
-    );
+    .rename("observacoes_sentinel_ano_base");
 
   return bandasMedianas
     .addBands(indicesMedianos)
@@ -775,112 +560,60 @@ function criarCompostoSentinelBase(ano) {
     .addBands(observacoes);
 }
 
-function criarCompostoSentinelAnterior(
-  ano
-) {
-  var colecao = criarColecaoSentinel(
-    ano
-  );
+function criarCompostoSentinelAnterior(ano) {
+  var colecao = criarColecaoSentinel(ano);
 
   var indices = colecao
-    .select([
-      "ndvi_imagem",
-      "nbr_imagem",
-      "ndmi_imagem",
-      "evi_imagem"
-    ])
+    .select(["ndvi_imagem", "nbr_imagem", "ndmi_imagem", "evi_imagem"])
     .median()
-    .rename([
-      "ndvi_t1",
-      "nbr_t1",
-      "ndmi_t1",
-      "evi_t1"
-    ]);
+    .rename(["ndvi_t1", "nbr_t1", "ndmi_t1", "evi_t1"]);
 
   var observacoes = colecao
     .select("B4")
     .count()
-    .rename(
-      "observacoes_sentinel_ano_anterior"
-    );
+    .rename("observacoes_sentinel_ano_anterior");
 
-  return indices.addBands(
-    observacoes
-  );
+  return indices.addBands(observacoes);
 }
 
-function criarAtributosSentinel(
-  anoBase
-) {
-  var base = criarCompostoSentinelBase(
-    anoBase
-  );
+function criarAtributosSentinel(anoBase) {
+  var base = criarCompostoSentinelBase(anoBase);
 
-  var anterior =
-    criarCompostoSentinelAnterior(
-      anoBase - 1
-    );
+  var anterior = criarCompostoSentinelAnterior(anoBase - 1);
 
   // Preenche somente os quatro índices do ano-base com
   // os valores do ano anterior quando estiverem mascarados.
   // Não é possível aplicar uma imagem de 4 bandas diretamente
   // sobre o composto completo, que possui 23 bandas.
   var indicesBasePreenchidos = base
-    .select([
-      "ndvi",
-      "nbr",
-      "ndmi",
-      "evi"
-    ])
+    .select(["ndvi", "nbr", "ndmi", "evi"])
     .unmask(
       anterior
-        .select([
-          "ndvi_t1",
-          "nbr_t1",
-          "ndmi_t1",
-          "evi_t1"
-        ])
-        .rename([
-          "ndvi",
-          "nbr",
-          "ndmi",
-          "evi"
-        ]),
-      false
+        .select(["ndvi_t1", "nbr_t1", "ndmi_t1", "evi_t1"])
+        .rename(["ndvi", "nbr", "ndmi", "evi"]),
+      false,
     );
 
-  var basePreenchida = base.addBands(
-    indicesBasePreenchidos,
-    null,
-    true
-  );
+  var basePreenchida = base.addBands(indicesBasePreenchidos, null, true);
 
   var deltaNdvi = basePreenchida
     .select("ndvi")
-    .subtract(
-      anterior.select("ndvi_t1")
-    )
+    .subtract(anterior.select("ndvi_t1"))
     .rename("delta_ndvi_1ano");
 
   var deltaNbr = basePreenchida
     .select("nbr")
-    .subtract(
-      anterior.select("nbr_t1")
-    )
+    .subtract(anterior.select("nbr_t1"))
     .rename("delta_nbr_1ano");
 
   var deltaNdmi = basePreenchida
     .select("ndmi")
-    .subtract(
-      anterior.select("ndmi_t1")
-    )
+    .subtract(anterior.select("ndmi_t1"))
     .rename("delta_ndmi_1ano");
 
   var deltaEvi = basePreenchida
     .select("evi")
-    .subtract(
-      anterior.select("evi_t1")
-    )
+    .subtract(anterior.select("evi_t1"))
     .rename("delta_evi_1ano");
 
   return basePreenchida
@@ -895,214 +628,115 @@ function criarAtributosSentinel(
 // 8. CLIMA
 // ------------------------------------------------------
 
-function criarAtributosClimaticos(
-  anoBase
-) {
-  var inicio = ee.Date.fromYMD(
-    anoBase,
-    1,
-    1
-  );
+function criarAtributosClimaticos(anoBase) {
+  var inicio = ee.Date.fromYMD(anoBase, 1, 1);
 
-  var fim = inicio.advance(
-    1,
-    "year"
-  );
+  var fim = inicio.advance(1, "year");
 
-  var chirps = ee.ImageCollection(
-    "UCSB-CHG/CHIRPS/DAILY"
-  )
+  var chirps = ee
+    .ImageCollection("UCSB-CHG/CHIRPS/DAILY")
     .filterDate(inicio, fim)
     .select("precipitation");
 
-  var precipitacaoAnual = chirps
-    .sum()
-    .rename(
-      "precipitacao_anual_mm"
-    );
+  var precipitacaoAnual = chirps.sum().rename("precipitacao_anual_mm");
 
-  var meses = ee.List.sequence(
-    1,
-    12
+  var meses = ee.List.sequence(1, 12);
+
+  var precipitacaoMensal = ee.ImageCollection.fromImages(
+    meses.map(function (mes) {
+      var inicioMes = ee.Date.fromYMD(anoBase, mes, 1);
+
+      var fimMes = inicioMes.advance(1, "month");
+
+      return chirps
+        .filterDate(inicioMes, fimMes)
+        .sum()
+        .rename("precipitacao_mensal")
+        .set("mes", mes);
+    }),
   );
-
-  var precipitacaoMensal =
-    ee.ImageCollection.fromImages(
-      meses.map(function (mes) {
-        var inicioMes =
-          ee.Date.fromYMD(
-            anoBase,
-            mes,
-            1
-          );
-
-        var fimMes = inicioMes.advance(
-          1,
-          "month"
-        );
-
-        return chirps
-          .filterDate(
-            inicioMes,
-            fimMes
-          )
-          .sum()
-          .rename(
-            "precipitacao_mensal"
-          )
-          .set(
-            "mes",
-            mes
-          );
-      })
-    );
 
   var mesesSecos = precipitacaoMensal
     .map(function (imagem) {
-      return imagem
-        .lt(100)
-        .rename("mes_seco");
+      return imagem.lt(100).rename("mes_seco");
     })
     .sum()
-    .rename(
-      "meses_secos_lt_100mm"
-    )
+    .rename("meses_secos_lt_100mm")
     .toByte();
 
-  var chuvaMesesSecos =
-    precipitacaoMensal
-      .map(function (imagem) {
-        return imagem
-          .where(
-            imagem.gte(100),
-            0
-          )
-          .rename(
-            "chuva_mes_seco"
-          );
-      })
-      .sum()
-      .rename(
-        "precipitacao_meses_secos_mm"
-      );
+  var chuvaMesesSecos = precipitacaoMensal
+    .map(function (imagem) {
+      return imagem.where(imagem.gte(100), 0).rename("chuva_mes_seco");
+    })
+    .sum()
+    .rename("precipitacao_meses_secos_mm");
 
-  var precipitacaoMinima =
-    precipitacaoMensal
-      .min()
-      .rename(
-        "precipitacao_minima_mensal_mm"
-      );
+  var precipitacaoMinima = precipitacaoMensal
+    .min()
+    .rename("precipitacao_minima_mensal_mm");
 
-  var precipitacaoDesvio =
-    precipitacaoMensal
-      .reduce(
-        ee.Reducer.stdDev()
-      )
-      .rename(
-        "precipitacao_desvio_mensal_mm"
-      );
+  var precipitacaoDesvio = precipitacaoMensal
+    .reduce(ee.Reducer.stdDev())
+    .rename("precipitacao_desvio_mensal_mm");
 
-  var era5 = ee.ImageCollection(
-    "ECMWF/ERA5_LAND/MONTHLY_AGGR"
-  )
+  var era5 = ee
+    .ImageCollection("ECMWF/ERA5_LAND/MONTHLY_AGGR")
     .filterDate(inicio, fim);
 
-  var temperaturaColecao = era5
-    .select("temperature_2m")
-    .map(function (imagem) {
-      return imagem
-        .subtract(273.15)
-        .rename(
-          "temperatura_c"
-        );
-    });
+  var temperaturaColecao = era5.select("temperature_2m").map(function (imagem) {
+    return imagem.subtract(273.15).rename("temperatura_c");
+  });
 
-  var temperaturaMedia =
-    temperaturaColecao
-      .mean()
-      .rename(
-        "temperatura_media_c"
-      );
+  var temperaturaMedia = temperaturaColecao
+    .mean()
+    .rename("temperatura_media_c");
 
-  var percentisTemperatura =
-    temperaturaColecao.reduce(
-      ee.Reducer.percentile([
-        10,
-        90
-      ])
-    );
+  var percentisTemperatura = temperaturaColecao.reduce(
+    ee.Reducer.percentile([10, 90]),
+  );
 
-  var temperaturaP10 =
-    percentisTemperatura
-      .select(
-        "temperatura_c_p10"
-      )
-      .rename(
-        "temperatura_p10_c"
-      );
+  var temperaturaP10 = percentisTemperatura
+    .select("temperatura_c_p10")
+    .rename("temperatura_p10_c");
 
-  var temperaturaP90 =
-    percentisTemperatura
-      .select(
-        "temperatura_c_p90"
-      )
-      .rename(
-        "temperatura_p90_c"
-      );
+  var temperaturaP90 = percentisTemperatura
+    .select("temperatura_c_p90")
+    .rename("temperatura_p90_c");
 
-  var amplitudeTemperatura =
-    temperaturaP90
-      .subtract(
-        temperaturaP10
-      )
-      .rename(
-        "amplitude_temperatura_p90_p10_c"
-      );
+  var amplitudeTemperatura = temperaturaP90
+    .subtract(temperaturaP10)
+    .rename("amplitude_temperatura_p90_p10_c");
 
   var umidadeRelativa = era5
     .map(function (imagem) {
-      var temperatura = imagem
-        .select("temperature_2m")
-        .subtract(273.15);
+      var temperatura = imagem.select("temperature_2m").subtract(273.15);
 
       var pontoOrvalho = imagem
-        .select(
-          "dewpoint_temperature_2m"
-        )
+        .select("dewpoint_temperature_2m")
         .subtract(273.15);
 
-      return temperatura.expression(
-        "100 * exp(" +
-        "(17.625 * td) / (243.04 + td)" +
-        " - " +
-        "(17.625 * t) / (243.04 + t)" +
-        ")",
-        {
-          t: temperatura,
-          td: pontoOrvalho
-        }
-      )
-        .rename(
-          "umidade_relativa"
-        );
+      return temperatura
+        .expression(
+          "100 * exp(" +
+            "(17.625 * td) / (243.04 + td)" +
+            " - " +
+            "(17.625 * t) / (243.04 + t)" +
+            ")",
+          {
+            t: temperatura,
+            td: pontoOrvalho,
+          },
+        )
+        .rename("umidade_relativa");
     })
     .mean()
-    .clamp(
-      0,
-      100
-    )
-    .rename(
-      "umidade_relativa_media_pct"
-    );
+    .clamp(0, 100)
+    .rename("umidade_relativa_media_pct");
 
   var umidadeSolo = era5
-    .select(
-      "volumetric_soil_water_layer_1"
-    )
+    .select("volumetric_soil_water_layer_1")
     .mean()
-    .rename(
-      "umidade_solo_media"
-    );
+    .rename("umidade_solo_media");
 
   return precipitacaoAnual
     .addBands(mesesSecos)
@@ -1121,133 +755,84 @@ function criarAtributosClimaticos(
 // 9. FOGO
 // ------------------------------------------------------
 
-function criarMediaEntorno(
-  imagem,
-  raioM,
-  nomesSaida
-) {
+function criarMediaEntorno(imagem, raioM, nomesSaida) {
   var kernel = ee.Kernel.circle({
     radius: raioM,
-    units: "meters"
+    units: "meters",
   });
 
   return imagem
     .reduceNeighborhood({
       reducer: ee.Reducer.mean(),
-      kernel: kernel
+      kernel: kernel,
     })
     .multiply(100)
     .rename(nomesSaida);
 }
 
-function criarAtributosFogo(
-  anoBase
-) {
+function criarAtributosFogo(anoBase) {
   var ano1 = anoBase - 2;
   var ano2 = anoBase - 1;
   var ano3 = anoBase;
 
   var queimouAno1 = fogoAnual
-    .select(
-      "burned_area_" + ano1
-    )
+    .select("burned_area_" + ano1)
     .unmask(0)
     .gt(0);
 
   var queimouAno2 = fogoAnual
-    .select(
-      "burned_area_" + ano2
-    )
+    .select("burned_area_" + ano2)
     .unmask(0)
     .gt(0);
 
   var queimouAno3 = fogoAnual
-    .select(
-      "burned_area_" + ano3
-    )
+    .select("burned_area_" + ano3)
     .unmask(0)
     .gt(0);
 
-  var fogosUltimos3Anos =
-    queimouAno1
-      .add(queimouAno2)
-      .add(queimouAno3)
-      .rename(
-        "fogos_ultimos_3_anos"
-      )
-      .toByte();
+  var fogosUltimos3Anos = queimouAno1
+    .add(queimouAno2)
+    .add(queimouAno3)
+    .rename("fogos_ultimos_3_anos")
+    .toByte();
 
-  var frequenciaAteAno =
-    frequenciaFogo
-      .select(
-        "fire_frequency_1985_" +
-        anoBase
-      )
-      .unmask(0)
-      .rename(
-        "frequencia_fogo_ate_ano_base"
-      )
-      .toInt16();
+  var frequenciaAteAno = frequenciaFogo
+    .select("fire_frequency_1985_" + anoBase)
+    .unmask(0)
+    .rename("frequencia_fogo_ate_ano_base")
+    .toInt16();
 
-  var teveFogoHistorico =
-    frequenciaAteAno
-      .gt(0)
-      .rename(
-        "teve_fogo_historico"
-      )
-      .toByte();
+  var teveFogoHistorico = frequenciaAteAno
+    .gt(0)
+    .rename("teve_fogo_historico")
+    .toByte();
 
-  var ultimoFogoAteAno =
-    anoUltimoFogo
-      .select(
-        "classification_" +
-        anoBase
-      )
-      .unmask(0);
+  var ultimoFogoAteAno = anoUltimoFogo
+    .select("classification_" + anoBase)
+    .unmask(0);
 
-  var periodoSemRegistro =
-    anoBase - 1985 + 1;
+  var periodoSemRegistro = anoBase - 1985 + 1;
 
-  var anosDesdeUltimoFogo =
-    ee.Image.constant(
-      periodoSemRegistro
+  var anosDesdeUltimoFogo = ee.Image.constant(periodoSemRegistro)
+    .where(
+      ultimoFogoAteAno.gt(0),
+      ee.Image.constant(anoBase).subtract(ultimoFogoAteAno),
     )
-      .where(
-        ultimoFogoAteAno.gt(0),
-        ee.Image.constant(
-          anoBase
-        ).subtract(
-          ultimoFogoAteAno
-        )
-      )
-      .rename(
-        "anos_desde_ultimo_fogo"
-      )
-      .toInt16();
+    .rename("anos_desde_ultimo_fogo")
+    .toInt16();
 
-  var fogoRecente =
-    queimouAno1
-      .or(queimouAno2)
-      .or(queimouAno3)
-      .rename("fogo_recente");
+  var fogoRecente = queimouAno1
+    .or(queimouAno2)
+    .or(queimouAno3)
+    .rename("fogo_recente");
 
-  var entorno500 =
-    criarMediaEntorno(
-      fogoRecente,
-      500,
-      [
-        "area_queimada_entorno_500m_pct"
-      ]
-    );
+  var entorno500 = criarMediaEntorno(fogoRecente, 500, [
+    "area_queimada_entorno_500m_pct",
+  ]);
 
-  var entorno3000 =
-    criarMediaEntorno(
-      fogoRecente,
-      3000,
-      [
-        "area_queimada_entorno_3000m_pct"
-      ]
-    );
+  var entorno3000 = criarMediaEntorno(fogoRecente, 3000, [
+    "area_queimada_entorno_3000m_pct",
+  ]);
 
   return fogosUltimos3Anos
     .addBands(frequenciaAteAno)
@@ -1261,348 +846,198 @@ function criarAtributosFogo(
 // 10. CONTEXTO, PRESSÃO E FRAGMENTAÇÃO
 // ------------------------------------------------------
 
-function criarMascaraClasses(
-  cobertura,
-  classes,
-  nome
-) {
-  var valores = classes.map(
-    function () {
-      return 1;
-    }
-  );
+function criarMascaraClasses(cobertura, classes, nome) {
+  var valores = classes.map(function () {
+    return 1;
+  });
 
-  return cobertura
-    .remap(
-      classes,
-      valores,
-      0
-    )
-    .unmask(0)
-    .rename(nome);
+  return cobertura.remap(classes, valores, 0).unmask(0).rename(nome);
 }
 
-function criarDistancia(
-  alvo,
-  nome
-) {
+function criarDistancia(alvo, nome) {
   return alvo
     .unmask(0)
     .fastDistanceTransform(
       LIMITE_DISTANCIA_PIXELS,
       "pixels",
-      "squared_euclidean"
+      "squared_euclidean",
     )
     .sqrt()
     .multiply(ESCALA_M)
     .rename(nome);
 }
 
-function criarAtributosContexto(
-  anoBase,
-  vegetacaoBase
-) {
-  var coberturaBase =
-    coberturaMapBiomas.select(
-      "classification_" +
-      anoBase
-    );
+function criarAtributosContexto(anoBase, vegetacaoBase) {
+  var coberturaBase = coberturaMapBiomas.select("classification_" + anoBase);
 
-  var coberturaT1 =
-    coberturaMapBiomas.select(
-      "classification_" +
-      (anoBase - 1)
-    );
+  var coberturaT1 = coberturaMapBiomas.select(
+    "classification_" + (anoBase - 1),
+  );
 
-  var coberturaT3 =
-    coberturaMapBiomas.select(
-      "classification_" +
-      (anoBase - 3)
-    );
+  var coberturaT3 = coberturaMapBiomas.select(
+    "classification_" + (anoBase - 3),
+  );
 
-  var classesFloresta = [
-    3,
-    4,
-    5,
-    6,
-    49
-  ];
+  var classesFloresta = [3, 4, 5, 6, 49];
 
-  var classesAgricultura = [
-    18,
-    19,
-    20,
-    35,
-    36,
-    39,
-    40,
-    41,
-    46,
-    47,
-    48,
-    62
-  ];
+  var classesAgricultura = [18, 19, 20, 35, 36, 39, 40, 41, 46, 47, 48, 62];
 
   var classesAntropicas = [
-    9,
-    14,
-    15,
-    18,
-    19,
-    20,
-    21,
-    22,
-    24,
-    25,
-    30,
-    31,
-    35,
-    36,
-    39,
-    40,
-    41,
-    46,
-    47,
-    48,
-    62,
-    75
+    9, 14, 15, 18, 19, 20, 21, 22, 24, 25, 30, 31, 35, 36, 39, 40, 41, 46, 47,
+    48, 62, 75,
   ];
 
   var floresta = criarMascaraClasses(
     coberturaBase,
     classesFloresta,
-    "floresta"
+    "floresta",
   );
 
-  var pastagem = coberturaBase
-    .eq(15)
-    .unmask(0)
-    .rename("pastagem");
+  var pastagem = coberturaBase.eq(15).unmask(0).rename("pastagem");
 
   var agricultura = criarMascaraClasses(
     coberturaBase,
     classesAgricultura,
-    "agricultura"
+    "agricultura",
   );
 
   var antropica = criarMascaraClasses(
     coberturaBase,
     classesAntropicas,
-    "antropica"
+    "antropica",
   );
 
   var antropicaT1 = criarMascaraClasses(
     coberturaT1,
     classesAntropicas,
-    "antropica_t1"
+    "antropica_t1",
   );
 
   var antropicaT3 = criarMascaraClasses(
     coberturaT3,
     classesAntropicas,
-    "antropica_t3"
+    "antropica_t3",
   );
 
-  var pastagemT3 = coberturaT3
-    .eq(15)
+  var pastagemT3 = coberturaT3.eq(15).unmask(0).rename("pastagem_t3");
+
+  var agriculturaT3 = criarMascaraClasses(
+    coberturaT3,
+    classesAgricultura,
+    "agricultura_t3",
+  );
+
+  var vegetacaoSecundaria = vegetacaoBase
     .unmask(0)
-    .rename("pastagem_t3");
-
-  var agriculturaT3 =
-    criarMascaraClasses(
-      coberturaT3,
-      classesAgricultura,
-      "agricultura_t3"
-    );
-
-  var vegetacaoSecundaria =
-    vegetacaoBase
-      .unmask(0)
-      .rename(
-        "vegetacao_secundaria"
-      );
+    .rename("vegetacao_secundaria");
 
   var contextoBase = floresta
     .addBands(pastagem)
     .addBands(agricultura)
     .addBands(antropica)
-    .addBands(
-      vegetacaoSecundaria
-    );
+    .addBands(vegetacaoSecundaria);
 
-  var contexto300 = criarMediaEntorno(
-    contextoBase,
-    300,
-    [
-      "floresta_entorno_300m_pct",
-      "pastagem_entorno_300m_pct",
-      "agricultura_entorno_300m_pct",
-      "antropica_entorno_300m_pct",
-      "vegetacao_secundaria_entorno_300m_pct"
-    ]
-  );
+  var contexto300 = criarMediaEntorno(contextoBase, 300, [
+    "floresta_entorno_300m_pct",
+    "pastagem_entorno_300m_pct",
+    "agricultura_entorno_300m_pct",
+    "antropica_entorno_300m_pct",
+    "vegetacao_secundaria_entorno_300m_pct",
+  ]);
 
-  var contexto1000 =
-    criarMediaEntorno(
-      contextoBase,
-      1000,
-      [
-        "floresta_entorno_1000m_pct",
-        "pastagem_entorno_1000m_pct",
-        "agricultura_entorno_1000m_pct",
-        "antropica_entorno_1000m_pct",
-        "vegetacao_secundaria_entorno_1000m_pct"
-      ]
-    );
+  var contexto1000 = criarMediaEntorno(contextoBase, 1000, [
+    "floresta_entorno_1000m_pct",
+    "pastagem_entorno_1000m_pct",
+    "agricultura_entorno_1000m_pct",
+    "antropica_entorno_1000m_pct",
+    "vegetacao_secundaria_entorno_1000m_pct",
+  ]);
 
-  var contexto3000 =
-    criarMediaEntorno(
-      contextoBase,
-      3000,
-      [
-        "floresta_entorno_3000m_pct",
-        "pastagem_entorno_3000m_pct",
-        "agricultura_entorno_3000m_pct",
-        "antropica_entorno_3000m_pct",
-        "vegetacao_secundaria_entorno_3000m_pct"
-      ]
-    );
+  var contexto3000 = criarMediaEntorno(contextoBase, 3000, [
+    "floresta_entorno_3000m_pct",
+    "pastagem_entorno_3000m_pct",
+    "agricultura_entorno_3000m_pct",
+    "antropica_entorno_3000m_pct",
+    "vegetacao_secundaria_entorno_3000m_pct",
+  ]);
 
-  var expansaoAntropica1 =
-    antropica
-      .and(
-        antropicaT1.not()
-      )
-      .rename(
-        "expansao_antropica_1ano"
-      );
+  var expansaoAntropica1 = antropica
+    .and(antropicaT1.not())
+    .rename("expansao_antropica_1ano");
 
-  var expansaoAntropica3 =
-    antropica
-      .and(
-        antropicaT3.not()
-      )
-      .rename(
-        "expansao_antropica_3anos"
-      );
+  var expansaoAntropica3 = antropica
+    .and(antropicaT3.not())
+    .rename("expansao_antropica_3anos");
 
-  var expansaoPastagem3 =
-    pastagem
-      .and(
-        pastagemT3.not()
-      )
-      .rename(
-        "expansao_pastagem_3anos"
-      );
+  var expansaoPastagem3 = pastagem
+    .and(pastagemT3.not())
+    .rename("expansao_pastagem_3anos");
 
-  var expansaoAgricultura3 =
-    agricultura
-      .and(
-        agriculturaT3.not()
-      )
-      .rename(
-        "expansao_agricultura_3anos"
-      );
+  var expansaoAgricultura3 = agricultura
+    .and(agriculturaT3.not())
+    .rename("expansao_agricultura_3anos");
 
   var expansoes = expansaoAntropica1
     .addBands(expansaoAntropica3)
     .addBands(expansaoPastagem3)
     .addBands(expansaoAgricultura3);
 
-  var expansoesEntorno =
-    criarMediaEntorno(
-      expansoes,
-      1000,
-      [
-        "expansao_antropica_1ano_entorno_1000m_pct",
-        "expansao_antropica_3anos_entorno_1000m_pct",
-        "expansao_pastagem_3anos_entorno_1000m_pct",
-        "expansao_agricultura_3anos_entorno_1000m_pct"
-      ]
-    );
+  var expansoesEntorno = criarMediaEntorno(expansoes, 1000, [
+    "expansao_antropica_1ano_entorno_1000m_pct",
+    "expansao_antropica_3anos_entorno_1000m_pct",
+    "expansao_pastagem_3anos_entorno_1000m_pct",
+    "expansao_agricultura_3anos_entorno_1000m_pct",
+  ]);
 
-  var distanciaAntropica =
-    criarDistancia(
-      antropica,
-      "distancia_area_antropica_m"
-    );
+  var distanciaAntropica = criarDistancia(
+    antropica,
+    "distancia_area_antropica_m",
+  );
 
-  var distanciaPastagem =
-    criarDistancia(
-      pastagem,
-      "distancia_pastagem_m"
-    );
+  var distanciaPastagem = criarDistancia(pastagem, "distancia_pastagem_m");
 
-  var distanciaAgricultura =
-    criarDistancia(
-      agricultura,
-      "distancia_agricultura_m"
-    );
+  var distanciaAgricultura = criarDistancia(
+    agricultura,
+    "distancia_agricultura_m",
+  );
 
-  var distanciaExpansao =
-    criarDistancia(
-      expansaoAntropica3,
-      "distancia_expansao_antropica_recente_m"
-    );
+  var distanciaExpansao = criarDistancia(
+    expansaoAntropica3,
+    "distancia_expansao_antropica_recente_m",
+  );
 
-  var pixelsForaVegetacao =
-    vegetacaoSecundaria
-      .not()
-      .unmask(1);
+  var pixelsForaVegetacao = vegetacaoSecundaria.not().unmask(1);
 
-  var distanciaBorda =
-    criarDistancia(
-      pixelsForaVegetacao,
-      "distancia_borda_vegetacao_m"
-    );
+  var distanciaBorda = criarDistancia(
+    pixelsForaVegetacao,
+    "distancia_borda_vegetacao_m",
+  );
 
-  var tamanhoFragmento =
-    vegetacaoSecundaria
-      .selfMask()
-      .connectedPixelCount(
-        1024,
-        true
-      )
-      .multiply(0.09)
-      .rename(
-        "tamanho_fragmento_ha_aprox"
-      );
+  var tamanhoFragmento = vegetacaoSecundaria
+    .selfMask()
+    .connectedPixelCount(1024, true)
+    .multiply(0.09)
+    .rename("tamanho_fragmento_ha_aprox");
 
-  var maximoLocal =
-    vegetacaoSecundaria
-      .focalMax({
-        radius: 1,
-        units: "pixels"
-      });
+  var maximoLocal = vegetacaoSecundaria.focalMax({
+    radius: 1,
+    units: "pixels",
+  });
 
-  var minimoLocal =
-    vegetacaoSecundaria
-      .focalMin({
-        radius: 1,
-        units: "pixels"
-      });
+  var minimoLocal = vegetacaoSecundaria.focalMin({
+    radius: 1,
+    units: "pixels",
+  });
 
-  var borda = maximoLocal
-    .neq(minimoLocal)
-    .rename("borda");
+  var borda = maximoLocal.neq(minimoLocal).rename("borda");
 
-  var densidadeBorda300 =
-    criarMediaEntorno(
-      borda,
-      300,
-      [
-        "densidade_borda_300m_pct"
-      ]
-    );
+  var densidadeBorda300 = criarMediaEntorno(borda, 300, [
+    "densidade_borda_300m_pct",
+  ]);
 
-  var densidadeBorda1000 =
-    criarMediaEntorno(
-      borda,
-      1000,
-      [
-        "densidade_borda_1000m_pct"
-      ]
-    );
+  var densidadeBorda1000 = criarMediaEntorno(borda, 1000, [
+    "densidade_borda_1000m_pct",
+  ]);
 
   return contexto300
     .addBands(contexto1000)
@@ -1622,172 +1057,80 @@ function criarAtributosContexto(
 // 11. IDADE DA VEGETAÇÃO
 // ------------------------------------------------------
 
-function criarIdadeVegetacao(
-  anoBase
-) {
-  var anos = ee.List
-    .sequence(
-      1987,
-      anoBase
-    )
-    .reverse();
+function criarIdadeVegetacao(anoBase) {
+  var anos = ee.List.sequence(1987, anoBase).reverse();
 
   var estadoInicial = ee.Dictionary({
     idade: ee.Image(0),
-    continuar: ee.Image(1)
+    continuar: ee.Image(1),
   });
 
   var resultado = ee.Dictionary(
-    anos.iterate(
-      function (ano, estado) {
-        estado = ee.Dictionary(
-          estado
-        );
+    anos.iterate(function (ano, estado) {
+      estado = ee.Dictionary(estado);
 
-        var idadeAtual = ee.Image(
-          estado.get("idade")
-        );
+      var idadeAtual = ee.Image(estado.get("idade"));
 
-        var continuar = ee.Image(
-          estado.get("continuar")
-        );
+      var continuar = ee.Image(estado.get("continuar"));
 
-        var nomeBanda = ee.String(
-          "classification_"
-        )
-          .cat(
-            ee.Number(ano).format(
-              "%.0f"
-            )
-          );
+      var nomeBanda = ee
+        .String("classification_")
+        .cat(ee.Number(ano).format("%.0f"));
 
-        var secundariaNoAno =
-          produtoVegetacaoSecundaria
-            .select(nomeBanda)
-            .eq(3);
+      var secundariaNoAno = produtoVegetacaoSecundaria.select(nomeBanda).eq(3);
 
-        var continuaSecundaria =
-          continuar.and(
-            secundariaNoAno
-          );
+      var continuaSecundaria = continuar.and(secundariaNoAno);
 
-        return ee.Dictionary({
-          idade: idadeAtual.add(
-            continuaSecundaria
-          ),
-          continuar:
-            continuaSecundaria
-        });
-      },
-      estadoInicial
-    )
+      return ee.Dictionary({
+        idade: idadeAtual.add(continuaSecundaria),
+        continuar: continuaSecundaria,
+      });
+    }, estadoInicial),
   );
 
-  return ee.Image(
-    resultado.get("idade")
-  )
-    .rename(
-      "idade_vegetacao"
-    )
-    .toByte();
+  return ee.Image(resultado.get("idade")).rename("idade_vegetacao").toByte();
 }
 
 // ------------------------------------------------------
 // 12. RÓTULOS
 // ------------------------------------------------------
 
-function criarRotulos(
-  anoBase
-) {
+function criarRotulos(anoBase) {
   var ano1 = anoBase + 1;
   var ano2 = anoBase + 2;
   var ano3 = anoBase + 3;
 
-  var vegetacaoBase =
-    produtoVegetacaoSecundaria
-      .select(
-        "classification_" +
-        anoBase
-      )
-      .eq(3)
-      .unmask(0);
+  var vegetacaoBase = produtoVegetacaoSecundaria
+    .select("classification_" + anoBase)
+    .eq(3)
+    .unmask(0);
 
-  var supressaoFutura =
-    produtoVegetacaoSecundaria
-      .select(
-        "classification_" +
-        ano1
-      )
-      .eq(6)
-      .or(
-        produtoVegetacaoSecundaria
-          .select(
-            "classification_" +
-            ano2
-          )
-          .eq(6)
-      )
-      .or(
-        produtoVegetacaoSecundaria
-          .select(
-            "classification_" +
-            ano3
-          )
-          .eq(6)
-      )
-      .and(vegetacaoBase)
-      .rename(
-        "supressao_futura"
-      );
+  var supressaoFutura = produtoVegetacaoSecundaria
+    .select("classification_" + ano1)
+    .eq(6)
+    .or(produtoVegetacaoSecundaria.select("classification_" + ano2).eq(6))
+    .or(produtoVegetacaoSecundaria.select("classification_" + ano3).eq(6))
+    .and(vegetacaoBase)
+    .rename("supressao_futura");
 
-  var persistente =
-    vegetacaoBase
-      .and(
-        produtoVegetacaoSecundaria
-          .select(
-            "classification_" +
-            ano1
-          )
-          .eq(3)
-      )
-      .and(
-        produtoVegetacaoSecundaria
-          .select(
-            "classification_" +
-            ano2
-          )
-          .eq(3)
-      )
-      .and(
-        produtoVegetacaoSecundaria
-          .select(
-            "classification_" +
-            ano3
-          )
-          .eq(3)
-      )
-      .rename("persistente");
+  var persistente = vegetacaoBase
+    .and(produtoVegetacaoSecundaria.select("classification_" + ano1).eq(3))
+    .and(produtoVegetacaoSecundaria.select("classification_" + ano2).eq(3))
+    .and(produtoVegetacaoSecundaria.select("classification_" + ano3).eq(3))
+    .rename("persistente");
 
-  var mascaraValida =
-    persistente
-      .or(supressaoFutura);
+  var mascaraValida = persistente.or(supressaoFutura);
 
-  var classe = ee.Image(0)
-    .where(
-      supressaoFutura.eq(1),
-      1
-    )
-    .updateMask(
-      mascaraValida
-    )
+  var classe = ee
+    .Image(0)
+    .where(supressaoFutura.eq(1), 1)
+    .updateMask(mascaraValida)
     .rename("classe")
     .toByte();
 
   return {
-    vegetacaoBase:
-      vegetacaoBase,
-    classe:
-      classe
+    vegetacaoBase: vegetacaoBase,
+    classe: classe,
   };
 }
 
@@ -1795,380 +1138,179 @@ function criarRotulos(
 // 13. IMAGEM FINAL DE ATRIBUTOS
 // ------------------------------------------------------
 
-function criarImagemFinal(
-  anoBase
-) {
-  var rotulos = criarRotulos(
-    anoBase
+function criarImagemFinal(anoBase) {
+  var rotulos = criarRotulos(anoBase);
+
+  var atributosSentinel = criarAtributosSentinel(anoBase);
+
+  var atributosClimaticos = criarAtributosClimaticos(anoBase);
+
+  var atributosFogo = criarAtributosFogo(anoBase);
+
+  var atributosContexto = criarAtributosContexto(
+    anoBase,
+    rotulos.vegetacaoBase,
   );
 
-  var atributosSentinel =
-    criarAtributosSentinel(
-      anoBase
-    );
-
-  var atributosClimaticos =
-    criarAtributosClimaticos(
-      anoBase
-    );
-
-  var atributosFogo =
-    criarAtributosFogo(
-      anoBase
-    );
-
-  var atributosContexto =
-    criarAtributosContexto(
-      anoBase,
-      rotulos.vegetacaoBase
-    );
-
-  var idadeVegetacao =
-    criarIdadeVegetacao(
-      anoBase
-    );
+  var idadeVegetacao = criarIdadeVegetacao(anoBase);
 
   var atributos = atributosRelevo
-    .addBands(
-      atributosSentinel
-    )
-    .addBands(
-      atributosClimaticos
-    )
-    .addBands(
-      atributosFogo
-    )
-    .addBands(
-      atributosContexto
-    )
-    .addBands(
-      idadeVegetacao
-    )
-    .select(
-      BANDAS_ATRIBUTOS
-    )
+    .addBands(atributosSentinel)
+    .addBands(atributosClimaticos)
+    .addBands(atributosFogo)
+    .addBands(atributosContexto)
+    .addBands(idadeVegetacao)
+    .select(BANDAS_ATRIBUTOS)
     .toFloat()
-    .unmask(
-      VALOR_AUSENTE
-    );
+    .unmask(VALOR_AUSENTE);
 
-  return atributos.addBands(
-    rotulos.classe
-  );
+  return atributos.addBands(rotulos.classe);
 }
 
 // ------------------------------------------------------
 // 14. AMOSTRAGEM POR MUNICÍPIO
 // ------------------------------------------------------
 
-function adicionarMetadados(
-  amostra,
-  municipio,
-  anoBase
-) {
-  var coordenadas =
-    amostra.geometry().coordinates();
+function adicionarMetadados(amostra, municipio, anoBase) {
+  var coordenadas = amostra.geometry().coordinates();
 
-  var longitude = ee.Number(
-    coordenadas.get(0)
-  );
+  var longitude = ee.Number(coordenadas.get(0));
 
-  var latitude = ee.Number(
-    coordenadas.get(1)
-  );
+  var latitude = ee.Number(coordenadas.get(1));
 
-  var blocoLongitude =
-    longitude
-      .multiply(10)
-      .floor();
+  var blocoLongitude = longitude.multiply(10).floor();
 
-  var blocoLatitude =
-    latitude
-      .multiply(10)
-      .floor();
+  var blocoLatitude = latitude.multiply(10).floor();
 
-  var blocoEspacial =
-    blocoLongitude
-      .format("%.0f")
-      .cat("_")
-      .cat(
-        blocoLatitude.format(
-          "%.0f"
-        )
-      );
+  var blocoEspacial = blocoLongitude
+    .format("%.0f")
+    .cat("_")
+    .cat(blocoLatitude.format("%.0f"));
 
-  var blocoEspacoTemporal =
-    blocoEspacial
-      .cat("_")
-      .cat(
-        ee.Number(
-          anoBase
-        ).format("%.0f")
-      );
+  var blocoEspacoTemporal = blocoEspacial
+    .cat("_")
+    .cat(ee.Number(anoBase).format("%.0f"));
 
-  var nomeMunicipio =
-    ee.String(
-      municipio.get(
-        "municipio"
-      )
-    );
+  var nomeMunicipio = ee.String(municipio.get("municipio"));
 
-  var idAmostra =
-    ee.String(
-      ESTADO_PROCESSAR
-    )
-      .cat("_")
-      .cat(nomeMunicipio)
-      .cat("_")
-      .cat(
-        ee.Number(
-          anoBase
-        ).format("%.0f")
-      )
-      .cat("_")
-      .cat(
-        ee.String(
-          amostra.id()
-        )
-      );
+  var idAmostra = ee
+    .String(ESTADO_PROCESSAR)
+    .cat("_")
+    .cat(nomeMunicipio)
+    .cat("_")
+    .cat(ee.Number(anoBase).format("%.0f"))
+    .cat("_")
+    .cat(ee.String(amostra.id()));
 
   return amostra.set({
-    id_amostra:
-      idAmostra,
-    estado:
-      ESTADO_PROCESSAR,
-    municipio:
-      nomeMunicipio,
-    conjunto:
-      municipio.get(
-        "conjunto"
-      ),
-    ano_base:
-      anoBase,
-    ano_inicio_resultado:
-      anoBase + 1,
-    ano_fim_resultado:
-      anoBase + 3,
-    longitude:
-      longitude,
-    latitude:
-      latitude,
-    bloco_espacial:
-      blocoEspacial,
-    bloco_espaco_temporal:
-      blocoEspacoTemporal
+    id_amostra: idAmostra,
+    estado: ESTADO_PROCESSAR,
+    municipio: nomeMunicipio,
+    conjunto: municipio.get("conjunto"),
+    ano_base: anoBase,
+    ano_inicio_resultado: anoBase + 1,
+    ano_fim_resultado: anoBase + 3,
+    longitude: longitude,
+    latitude: latitude,
+    bloco_espacial: blocoEspacial,
+    bloco_espaco_temporal: blocoEspacoTemporal,
   });
 }
 
-function criarAmostras(
-  imagemFinal,
-  anoBase
-) {
+function criarAmostras(imagemFinal, anoBase) {
   return ee.FeatureCollection(
-    municipiosSelecionados.iterate(
-      function (
-        item,
-        acumulado
-      ) {
-        var municipio =
-          ee.Feature(item);
+    municipiosSelecionados.iterate(function (item, acumulado) {
+      var municipio = ee.Feature(item);
 
-        var resultado =
-          ee.FeatureCollection(
-            acumulado
-          );
+      var resultado = ee.FeatureCollection(acumulado);
 
-        var regiaoMunicipio =
-          municipio.geometry()
-            .intersection(
-              geometriaBiomaAmazonia,
-              ee.ErrorMargin(
-                TOLERANCIA_GEOMETRIA_M
-              )
-            );
-
-        var amostrasMunicipio =
-          imagemFinal
-            .stratifiedSample({
-              numPoints:
-                AMOSTRAS_POR_CLASSE,
-              classBand:
-                "classe",
-              classValues: [
-                0,
-                1
-              ],
-              classPoints: [
-                AMOSTRAS_POR_CLASSE,
-                AMOSTRAS_POR_CLASSE
-              ],
-              region:
-                regiaoMunicipio,
-              scale:
-                ESCALA_M,
-              seed:
-                SEMENTE +
-                anoBase,
-              geometries:
-                true,
-              tileScale:
-                8,
-              dropNulls:
-                true
-            })
-            .map(function (amostra) {
-              return adicionarMetadados(
-                amostra,
-                municipio,
-                anoBase
-              );
-            });
-
-        return resultado.merge(
-          amostrasMunicipio
+      var regiaoMunicipio = municipio
+        .geometry()
+        .intersection(
+          geometriaBiomaAmazonia,
+          ee.ErrorMargin(TOLERANCIA_GEOMETRIA_M),
         );
-      },
-      ee.FeatureCollection([])
-    )
+
+      var amostrasMunicipio = imagemFinal
+        .stratifiedSample({
+          numPoints: AMOSTRAS_POR_CLASSE,
+          classBand: "classe",
+          classValues: [0, 1],
+          classPoints: [AMOSTRAS_POR_CLASSE, AMOSTRAS_POR_CLASSE],
+          region: regiaoMunicipio,
+          scale: ESCALA_M,
+          seed: SEMENTE + anoBase,
+          geometries: true,
+          tileScale: 8,
+          dropNulls: true,
+        })
+        .map(function (amostra) {
+          return adicionarMetadados(amostra, municipio, anoBase);
+        });
+
+      return resultado.merge(amostrasMunicipio);
+    }, ee.FeatureCollection([])),
   );
 }
 
 // ------------------------------------------------------
-// 15. PROCESSAMENTO
+// 15. PROCESSAMENTO E EXPORTAÇÃO POR ANO
 // ------------------------------------------------------
 
-var imagemFinal = criarImagemFinal(
-  ANO_PROCESSAR
-);
+var NOMES_ARQUIVOS_ESTADOS = {
+  Acre: "acre",
+  Amapa: "amapa",
+  Amazonas: "amazonas",
+  "Mato Grosso": "mato_grosso",
+  Para: "para",
+  Rondonia: "rondonia",
+  Roraima: "roraima",
+};
 
-print(
-  "Quantidade de atributos:",
-  imagemFinal
-    .bandNames()
-    .remove("classe")
-    .size()
-);
-
-print(
-  "Bandas:",
-  imagemFinal.bandNames()
-);
-
-var datasetComGeometria =
-  criarAmostras(
-    imagemFinal,
-    ANO_PROCESSAR
-  );
-
-var datasetSemGeometria =
-  datasetComGeometria.map(
-    function (registro) {
-      return ee.Feature(
-        null,
-        registro.toDictionary(
-          COLUNAS_EXPORTAR
-        )
-      );
-    }
-  );
-
-// ------------------------------------------------------
-// 16. VISUALIZAÇÃO OPCIONAL
-// ------------------------------------------------------
+var nomeEstadoArquivo = NOMES_ARQUIVOS_ESTADOS[ESTADO_PROCESSAR];
 
 Map.clear();
 
-Map.centerObject(
-  municipiosSelecionados,
-  6
-);
+Map.centerObject(municipiosSelecionados, 6);
 
 Map.addLayer(
   municipiosSelecionados.style({
     color: "FFFF00",
     fillColor: "00000000",
-    width: 2
+    width: 2,
   }),
   {},
-  "Municípios selecionados"
+  "Municípios selecionados",
 );
 
-if (MOSTRAR_PREVIA_NO_MAPA) {
-  Map.addLayer(
-    imagemFinal
-      .select("ndvi")
-      .clip(areaEstudo),
-    {
-      min: 0,
-      max: 1
-    },
-    "NDVI"
-  );
+function processarAno(anoBase) {
+  var imagemFinal = criarImagemFinal(anoBase);
 
-  Map.addLayer(
-    imagemFinal
-      .select("classe")
-      .clip(areaEstudo),
-    {
-      min: 0,
-      max: 1,
-      palette: [
-        "00AA00",
-        "FF0000"
-      ]
-    },
-    "Classe"
+  print(
+    "Quantidade de atributos — " + anoBase + ":",
+    imagemFinal.bandNames().remove("classe").size(),
   );
+  ("");
+  var datasetComGeometria = criarAmostras(imagemFinal, anoBase);
+
+  var datasetSemGeometria = datasetComGeometria.map(function (registro) {
+    return ee.Feature(null, registro.toDictionary(COLUNAS_EXPORTAR));
+  });
+
+  var nomeExportacao = "dataset_v2_" + nomeEstadoArquivo + "_" + anoBase;
+
+  Export.table.toDrive({
+    collection: datasetSemGeometria,
+    description: nomeExportacao,
+    folder: PASTA_DRIVE,
+    fileNamePrefix: nomeExportacao,
+    fileFormat: "CSV",
+    selectors: COLUNAS_EXPORTAR,
+  });
+
+  print("Tarefa criada:", nomeExportacao);
 }
 
-// ------------------------------------------------------
-// 17. EXPORTAÇÃO
-// ------------------------------------------------------
+ANOS_PROCESSAR.forEach(processarAno);
 
-var NOMES_ARQUIVOS_ESTADOS = {
-  "Acre": "acre",
-  "Amapa": "amapa",
-  "Amazonas": "amazonas",
-  "Mato Grosso": "mato_grosso",
-  "Para": "para",
-  "Rondonia": "rondonia",
-  "Roraima": "roraima"
-};
-
-var nomeEstadoArquivo =
-  NOMES_ARQUIVOS_ESTADOS[
-    ESTADO_PROCESSAR
-  ];
-
-var nomeExportacao =
-  "dataset_v2_" +
-  nomeEstadoArquivo +
-  "_" +
-  ANO_PROCESSAR;
-
-Export.table.toDrive({
-  collection:
-    datasetSemGeometria,
-  description:
-    nomeExportacao,
-  folder:
-    PASTA_DRIVE,
-  fileNamePrefix:
-    nomeExportacao,
-  fileFormat:
-    "CSV",
-  selectors:
-    COLUNAS_EXPORTAR
-});
-
-print(
-  "Tarefa criada:",
-  nomeExportacao
-);
-
-print(
-  "Máximo esperado de amostras:",
-  quantidadeEsperada *
-  AMOSTRAS_POR_CLASSE *
-  2
-);
+print("Total de tarefas criadas:", ANOS_PROCESSAR.length);
